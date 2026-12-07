@@ -12,7 +12,7 @@ test('security-patched minimatch retains legacy glob, ASAR unpack and directory 
   await asar.createPackageWithOptions(a,archive,{unpack:'*.txt'});
   assert.equal((await fs.readFile(archive+'.unpacked/keep.txt','utf8')),'same');
   assert.equal(asar.extractFile(archive,'skip.bin').toString(),a);
-  const mm=require('minimatch');assert.equal(require('minimatch/package.json').version,'11.0.1');
+  const mm=require('minimatch');assert.equal(require('minimatch/package.json').version,'11.0.10');
   assert(mm.minimatch('src/a.ts','**/*.ts'));assert(!mm.minimatch('src/a.png','**/*.ts'));
   await fs.writeFile(path.join(a,'only.remove'),'temporary');
   await new Promise((resolve,reject)=>require('rimraf')(path.join(a,'*.remove').replace(/\\/g,'/'),e=>e?reject(e):resolve()));

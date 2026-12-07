@@ -34,13 +34,13 @@ jobs:
     env:
       CSC_IDENTITY_AUTO_DISCOVERY: 'false'
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
       - name: Show build revision
         run: |
           echo "Building commit: $GITHUB_SHA"
           git log -1 --oneline
           uname -m
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
         with:
           node-version: '24'
           cache: npm
@@ -70,14 +70,14 @@ jobs:
         run: node scripts/check-mac-distribution.cjs
       - name: Keep only the current version's installers
         run: node scripts/clean-old-releases.cjs mac
-      - uses: actions/upload-artifact@v6
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
           name: keyboard-cat-macos-AppleSilicon-DMG-${{ inputs.signed && 'Notarized' || 'Unnotarized' }}
           path: release/*-mac-arm64.dmg
           compression-level: 0
           if-no-files-found: error
           retention-days: 14
-      - uses: actions/upload-artifact@v6
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
           name: keyboard-cat-macos-Intel-DMG-${{ inputs.signed && 'Notarized' || 'Unnotarized' }}
           path: release/*-mac-x64.dmg

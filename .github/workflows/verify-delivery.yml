@@ -25,21 +25,21 @@ jobs:
     runs-on: ${{ matrix.os }}
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
         with:
           node-version: '24'
           cache: npm
       - run: npm ci
       - run: npx --no-install tsc -p tsconfig.electron.json
-      - uses: actions/download-artifact@v5
+      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0 # v5
         with:
           name: launcher-build-darwin-${{ matrix.arch }}
           path: work/delivered-build
           run-id: ${{ inputs.run_id || '39966298222' }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
       - run: node scripts/check-core-delivery.cjs work/delivered-build
-      - uses: actions/upload-artifact@v6
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
           name: delivery-report-darwin-${{ matrix.arch }}
           path: work/delivery-reports/
